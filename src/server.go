@@ -269,6 +269,7 @@ func main() {
 	var capacityRejected atomic.Uint64
 	var shuttingDown atomic.Bool
 
+	// The semaphore bounds goroutine/socket usage even under heavy connection load.
 	clientSlots := make(chan struct{}, cfg.MaxClients)
 	limiter := newIPRateLimiter(cfg.RateBurst, cfg.RatePerSecond)
 
