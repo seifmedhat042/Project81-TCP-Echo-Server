@@ -1,0 +1,28 @@
+name: Project 81 Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.21.x'
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build TCP server
+        run: go build -o server ./src
+      - name: Run Go unit tests
+        run: go test ./...
+      - name: Run TCP integration tests
+        run: python tests/test_server.py
+      - name: Run dashboard integration tests
+        run: python tests/test_gui.py
